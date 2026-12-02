@@ -12,6 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     menuOpen.addEventListener("click", function(event) {
         event.preventDefault();
-        sidebar.classList.toggle("active");
+        sidebar?.classList.toggle("active");
     });
 });
