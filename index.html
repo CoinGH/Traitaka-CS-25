@@ -11,7 +11,10 @@
         href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Golos+Text:wght@400..900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/normalize.css">
-    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="./assets/css/style.css?v=19.2">
     <script src="./assets/scripts/script.js"></script>
 </head>
 
@@ -32,9 +35,9 @@
             </a>
             <div class="right-panel">
                 <a href="#" class="favorites-btn up" id="favorites-btn">
-                    <svg viewBox="0 0 24 24" width="32" height="32" fill="red">
+                    <i data-lucide="heart" class="ui-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="red">
                         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                    </svg>
+                    </svg></i>
                     <p class="fav-count" id="fav-count">0</p>
                 </a>
                 <div class="favorites-zone hidden" id="favorites-zone">
@@ -42,12 +45,12 @@
                 </div>
                 <a href="#" class="up btn-cart">
                     <span class="cart-badge" id="cartCountBadge">0</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="32" height="32">
+                    <i data-lucide="shopping-cart" class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="32" height="32">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
-                    </svg>
+                    </svg></i>
                 </a>
                 <button id="themeToggleBtn" class="btn btn-theme" aria-label="Перемкнути тему">
-                    <span class="theme-icon">🌙</span>
+                    <span class="theme-icon"><i data-lucide="moon" class="ui-icon">🌙</i></span>
                 </button>
             </div>
         </header>
@@ -55,6 +58,40 @@
         <p class="hero-text">Твій FPS росте - ніби від соди.</p>
         <a href="#" class="btn-hero">Дізнатися більше</a>
     </div>
+    <section class="promo-section" data-aos="fade-down">
+        <h2>Хіти продажів та акції</h2>
+        <div class="swiper promo-swiper" id="promoSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide promo-card">
+                    <span class="promo-badge">ХІТ</span>
+                    <h3>Рюкзаки</h3>
+                    <p>Товари для навчання та подорожей.</p>
+                    <button type="button" class="btn btn-secondary promo-buy" data-product-id="1"><i data-lucide="shopping-cart" class="ui-icon"></i> Додати в кошик</button>
+                </div>
+                <div class="swiper-slide promo-card">
+                    <span class="promo-badge">NEW</span>
+                    <h3>Одяг</h3>
+                    <p>Оновіть свій гардероб.</p>
+                    <button type="button" class="btn btn-secondary promo-buy" data-product-id="2"><i data-lucide="shopping-cart" class="ui-icon"></i> Додати в кошик</button>
+                </div>
+                <div class="swiper-slide promo-card">
+                    <span class="promo-badge">ХІТ</span>
+                    <h3>Накопичувачі</h3>
+                    <p>Зберігайте свої файли.</p>
+                    <button type="button" class="btn btn-secondary promo-buy" data-product-id="9"><i data-lucide="shopping-cart" class="ui-icon"></i> Додати в кошик</button>
+                </div>
+                <div class="swiper-slide promo-card">
+                    <span class="promo-badge">SALE</span>
+                    <h3>Монітори</h3>
+                    <p>Товари для роботи та ігор.</p>
+                    <button type="button" class="btn btn-secondary promo-buy" data-product-id="13"><i data-lucide="shopping-cart" class="ui-icon"></i> Додати в кошик</button>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="swiper-button-prev promo-arrow" aria-label="Попередній слайд"></button>
+        <button type="button" class="swiper-button-next promo-arrow" aria-label="Наступний слайд"></button>
+        <div class="swiper-pagination"></div>
+    </section>
     <main class="page-layout">
         <aside class="sidebar" id="sidebar">
             <h2>Фільтри</h2>
@@ -93,8 +130,8 @@
                     <option value="8">8 товарів на сторінці</option>
                     <option value="12">12 товарів на сторінці</option>
                 </select>
-                <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Скинути</button>
-                <button type="button" id="shareLinkBtn" class="btn btn-secondary">🔗 Поділитися</button>
+                <button type="button" id="resetFiltersBtn" class="btn btn-secondary"><i data-lucide="trash-2" class="ui-icon"></i> Скинути</button>
+                <button type="button" id="shareLinkBtn" class="btn btn-secondary"><i data-lucide="link" class="ui-icon"></i> Поділитися</button>
             </section>
             <p id="catalogInfo" class="catalog-info" aria-live="polite"></p>
             <div class="products-grid">
@@ -219,7 +256,7 @@
                         <label for="orderComment">Коментар до замовлення:</label>
                         <textarea id="orderComment" name="order_comment" rows="2" placeholder="Необов'язково"></textarea>
                     </div>
-                    <button type="submit" id="btnPlaceOrder" class="btn-order">Підтвердити замовлення</button>
+                    <button type="submit" id="btnPlaceOrder" class="btn-order"><i data-lucide="check-circle" class="ui-icon"></i> Підтвердити замовлення</button>
                 </form>
                 <details class="dto-preview-box" id="dtoPreviewBox">
                     <summary>Попередній перегляд DTO для бекенда (JSON)</summary>
@@ -241,8 +278,13 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
     <script src="assets/scripts/orderService.js"></script>
-    <script src="assets/scripts/main.js"></script>
+    <script src="assets/scripts/uiPlugins.js?v=19.2"></script>
+    <script src="assets/scripts/main.js?v=19.1"></script>
 </body>
 
 </html>
