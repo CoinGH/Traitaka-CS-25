@@ -845,3 +845,30 @@ input[type="number"] {
         text-align: center;
     }
 }
+.order-form select, .order-form textarea {
+    width: 100%;
+    padding: 8px;
+    background: var(--input-bg);
+    color: var(--input-text);
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+}
+
+.dto-preview-box {
+    margin-top: 16px;
+    padding: 10px 12px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.dto-preview-code {
+    margin: 10px 0;
+    max-height: 220px;
+    overflow: auto;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text-main);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
