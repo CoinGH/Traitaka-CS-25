@@ -60,7 +60,10 @@ productsContainer.addEventListener('click', (event) => {
 
 function addToCart(productId) {
     const product = globalStoreProducts.find(item => item.id === Number(productId));
-    if (!product) return;
+    if (!product) {
+        showToast("Товар недоступний", "error");
+        return;
+    }
 
     const existingCartItem = cart.find(item => item.productId === product.id);
 
@@ -78,6 +81,7 @@ function addToCart(productId) {
     if (typeof renderCartItems === 'function') {
         renderCartItems();
     }
+    showToast("Товар додано до кошика", "success");
 }
 
 function updateCartQuantityImmutable(currentCart, productId, delta) {
@@ -106,20 +110,22 @@ function renderProducts(products) {
     }
 
     container.innerHTML = products
-        .map((product) => {
+        .map((product, index) => {
             const ratingBlock = product.rating
                 ? `<p class="product-rating">★ ${product.rating.rate} (${product.rating.count})</p>`
                 : "";
 
             return `
-            <article class="prod_item" draggable="true" data-id="${product.id}">
+            <article class="prod_item" draggable="true" data-id="${product.id}" data-aos="fade-up" data-aos-delay="${index % 3 * 80}">
                 <img src="${product.image}" alt="${product.title}" class="product_image" draggable="false">
                 <h3>${product.title}</h3>
                 <p class="lower-text">$${product.price}</p>
                 ${ratingBlock}
-                <button class="btn btn-buy" data-id="${product.id}">Купити</button>
+                <button class="btn btn-buy" data-id="${product.id}"><i data-lucide="shopping-cart" class="ui-icon"></i> Купити</button>
             </article>`;
         }).join("");
+    refreshIcons();
+    refreshScrollAnimations();
 }
 
 async function fetchProducts() {
@@ -238,17 +244,11 @@ function renderCartItems() {
                     <p class="lower-text">$${item.productPrice}</p>
                     <div class="cart-counter">
                         <button type="button" class="counter-btn" data-action="decrease" data-id="${item.productId}">
-                        <svg viewBox="0 0 45 45" class="counter-icon">
-                            <circle cx="22.5" cy="22.5" r="20" fill="#ef4444" />
-                            <path d="M 12 22.5 L 33 22.5" stroke="#000000" stroke-width="4" stroke-linecap="round" />
-                        </svg>
+                        <i data-lucide="minus-circle" class="counter-icon">−</i>
                         </button>
                         <input type="number" class="cart-item-q" value="${item.quantity}" min="0" step="1" data-id="${item.productId}">
                         <button type="button" class="counter-btn" data-action="increase" data-id="${item.productId}">
-                        <svg viewBox="0 0 45 45" class="counter-icon">
-                            <circle cx="22.5" cy="22.5" r="20" fill="#22c55e" />
-                            <path d="M 22.5 12 L 22.5 33 M 12 22.5 L 33 22.5" stroke="#000000" stroke-width="4" stroke-linecap="round" />
-                        </svg>
+                        <i data-lucide="plus-circle" class="counter-icon">+</i>
                         </button>
                     </div>
                 </div>
@@ -257,6 +257,8 @@ function renderCartItems() {
     }
 
     updateCartSummary();
+    refreshIcons();
+    refreshScrollAnimations();
 }
 
 function clearCart() {
@@ -675,7 +677,7 @@ window.addEventListener('popstate', (event) => {
 
 if (shareLinkBtn) {
     shareLinkBtn.addEventListener('click', async () => {
-        const originalText = shareLinkBtn.textContent;
+        const originalText = shareLinkBtn.innerHTML;
 
         try {
             await navigator.clipboard.writeText(window.location.href);
@@ -686,7 +688,8 @@ if (shareLinkBtn) {
         }
 
         setTimeout(() => {
-            shareLinkBtn.textContent = originalText;
+            shareLinkBtn.innerHTML = originalText;
+            refreshIcons();
         }, 2000);
     });
 }
@@ -704,7 +707,10 @@ if (orderForm) {
         const name = formData.clientName.trim().replace(/\s+/g, ' ');
         const phone = formData.clientPhone.replace(/[\s()\-]/g, '');
         const email = formData.clientEmail.trim().toLowerCase();
-        if (!validateCheckoutForm(name, phone, email)) return;
+        if (!validateCheckoutForm(name, phone, email)) {
+            showToast('Перевірте дані форми', 'error');
+            return;
+        }
 
         try {
             orderDTO = orderService.buildOrderDTO(formData, cart);
@@ -725,16 +731,16 @@ if (orderForm) {
             const discount = formData.orderPromo.trim().toUpperCase() === 'SALE10' ? Math.round(subtotal * 10) / 100 : 0;
             const confirmation = `${result.confirmationMessage} Орієнтовна сума: $${(subtotal - discount).toFixed(2)}.`;
             if (result.success) {
-                alert(confirmation);
+                showToast(confirmation, 'success');
                 clearCart();
                 sessionStorage.removeItem(DRAFT_ORDER_KEY);
                 orderForm.reset();
             } else {
-                alert(result.error);
+                showToast(result.error, 'error');
             }
         } catch (error) {
             console.error('Помилка підготовки замовлення:', error.message);
-            alert(error.message);
+            showToast(error.message, 'error');
         }
     });
 }
@@ -743,7 +749,7 @@ copyDtoBtn.addEventListener('click', async () => {
     if (!orderDTO) return;
     try {
         await navigator.clipboard.writeText(JSON.stringify(orderDTO, null, 2));
-        alert('DTO скопійовано в буфер обміну');
+        showToast('DTO скопійовано в буфер обміну', 'info');
     } catch (error) {
         console.error(error.message);
         window.prompt('Скопіюйте JSON DTO:', JSON.stringify(orderDTO, null, 2));
@@ -788,11 +794,12 @@ function applyTheme(themeName) {
 
     if (themeName === 'dark') {
         document.body.classList.add('dark-theme');
-        if (themeIcon) themeIcon.textContent = '☀️';
+        if (themeIcon) themeIcon.innerHTML = '<i data-lucide="sun" class="ui-icon">☀️</i>';
     } else {
         document.body.classList.remove('dark-theme');
-        if (themeIcon) themeIcon.textContent = '🌙';
+        if (themeIcon) themeIcon.innerHTML = '<i data-lucide="moon" class="ui-icon">🌙</i>';
     }
+    refreshIcons();
 }
 
 // 2. Ініціалізація теми при старті сторінки (перевірка сховища та системних налаштувань ОС)
@@ -905,8 +912,9 @@ function renderFavoritesList() {
                 <img src="${item.image}" alt="${item.title}" draggable="false">
                 <h3>${item.title}</h3>
                 <p class="lower-text">$${item.price}</p>
-                <button type="button" class="btn-remove-fav" data-id="${item.id}" aria-label="Видалити з улюбленого">&times;</button>
+                <button type="button" class="btn-remove-fav" data-id="${item.id}" aria-label="Видалити з улюбленого"><i data-lucide="x" class="ui-icon">×</i></button>
             </div>`).join('');
+    refreshIcons();
 }
 
 function openFavoritesModal(event) {
@@ -1041,4 +1049,11 @@ window.addEventListener('storage', (event) => {
 
 restoreOrderFormDraft();
 updateCartSummary();
+initPromoSlider();
+initScrollAnimations();
+refreshIcons();
+document.getElementById('promoSwiper').addEventListener('click', event => {
+    const button = event.target.closest('.promo-buy');
+    if (button) addToCart(Number(button.dataset.productId));
+});
 initShop();
